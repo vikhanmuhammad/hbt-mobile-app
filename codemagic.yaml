@@ -17,13 +17,13 @@ workflows:
         XCODE_WORKSPACE: "ios/Runner.xcworkspace"
         XCODE_SCHEME: "Runner"
       groups:
-        # Create this group in Codemagic (Team settings > Environment
-        # variables > add group "firebase_ios"), containing one encrypted
-        # FILE variable named GOOGLE_SERVICE_INFO_PLIST holding the contents
+        # Create this group in the Codemagic app settings > Environment
+        # variables (group "firebase_ios"), containing one secret variable
+        # named GOOGLE_SERVICE_INFO_PLIST holding the base64-encoded contents
         # of ios/Runner/GoogleService-Info.plist (this file is gitignored,
         # never commit it).
         - firebase_ios
-      flutter: stable
+      flutter: 3.44.5
       xcode: latest
       cocoapods: default
     scripts:
