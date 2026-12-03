@@ -30,6 +30,13 @@ workflows:
       - name: Get Flutter packages
         script: |
           flutter packages pub get
+      - name: Use CocoaPods instead of Swift Package Manager
+        script: |
+          # SwiftPM fetching (e.g. CSQLite from GitHub) is flaky on CI
+          # (corrupted SwiftPM cache). All plugins here ship podspecs, so
+          # fall back to CocoaPods.
+          flutter config --no-enable-swift-package-manager
+          rm -rf ~/Library/Caches/org.swift.swiftpm
       - name: Install CocoaPods dependencies
         script: |
           find . -name "Podfile" -maxdepth 2 -execdir pod install \;
